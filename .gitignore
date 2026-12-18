@@ -1,0 +1,7 @@
+.env
+.DS_Store
+storage/backups/*.sql
+storage/backups/*.sql.enc
+storage/backups/*.log
+public/uploads/*
+!public/uploads/.htaccess
