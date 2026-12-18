@@ -38,6 +38,6 @@ $brandLogo = institution_setting('business_logo', '');
     </div>
   <?php endif; ?>
 </div>
-<footer style="text-align:center;margin-top:16px;font-size:0.78rem;color:rgba(255,255,255,0.75);letter-spacing:0.01em;">
+<footer style="text-align:center;margin-top:16px;font-size:0.72rem;color:rgba(255,255,255,0.75);letter-spacing:0.01em;">
   &copy; <?= date('Y') ?> Unidad de Investigación - IESP JRM · Todos los derechos reservados
 </footer>

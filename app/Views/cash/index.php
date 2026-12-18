@@ -155,7 +155,7 @@ use Core\Csrf;
           <td>#<?= (int) $h['id'] ?></td>
           <td><?= e($h['cashier_name']) ?></td>
           <td><?= e(fmt_datetime($h['opened_at'])) ?></td>
-          <td><?= !empty($h['closed_at']) ? e(fmt_datetime($h['closed_at'])) : 'ABIERTO' ?></td>
+          <td><?= !empty($h['closed_at']) ? e(fmt_datetime($h['closed_at'])) : '<span class="badge badge-info">ABIERTO</span>' ?></td>
           <td><?= !empty($h['deposit_voucher']) ? '<code>' . e($h['deposit_voucher']) . '</code>' : '-' ?></td>
           <td class="text-right"><?= money($h['expected_cash']) ?></td>
           <td class="text-right"><strong><?= money($h['total_sales_qr_bbva']) ?></strong></td>

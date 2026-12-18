@@ -94,6 +94,11 @@ foreach ($todayByMethod as $m) {
         <tr><td colspan="7" class="text-center" style="color:#6e6e73;padding:20px;">Sin recibos emitidos aún.</td></tr>
       <?php endif; ?>
       <?php foreach ($recentSales as $s): ?>
+        <?php
+          $fmtMethods = !empty($s['methods'])
+              ? implode(', ', array_map(static fn(string $m): string => fmt_method(trim($m)), explode(',', (string) $s['methods'])))
+              : '-';
+        ?>
         <tr>
           <td>
             <?php if ($isOperator): ?>
@@ -105,7 +110,7 @@ foreach ($todayByMethod as $m) {
           <td><?= e(fmt_datetime($s['created_at'])) ?></td>
           <td><?= e($s['payer'] ?? 'Usuario Externo') ?></td>
           <td><?= e($s['cashier']) ?></td>
-          <td><code><?= e($s['methods'] ?? '-') ?></code></td>
+          <td><span class="badge badge-info"><?= e($fmtMethods) ?></span></td>
           <td>
             <?php if ($s['status'] === 'completed'): ?><span class="badge badge-success">Pagado</span>
             <?php elseif ($s['status'] === 'pending_qr'): ?><span class="badge badge-warning">Pendiente QR</span>
@@ -141,7 +146,12 @@ foreach ($todayByMethod as $m) {
         <div style="font-size:0.8rem;color:#1d1d1f;margin-top:4px;"><?= e($s['payer'] ?? 'Usuario Externo') ?></div>
         <div class="flex items-center justify-between gap-2" style="font-size:0.72rem;color:#6e6e73;margin-top:4px;">
           <span><?= e(fmt_datetime($s['created_at'])) ?> · <?= e($s['cashier']) ?></span>
-          <code><?= e($s['methods'] ?? '-') ?></code>
+          <?php
+            $fmtMethodsMob = !empty($s['methods'])
+                ? implode(', ', array_map(static fn(string $m): string => fmt_method(trim($m)), explode(',', (string) $s['methods'])))
+                : '-';
+          ?>
+          <span class="badge badge-info"><?= e($fmtMethodsMob) ?></span>
         </div>
       </div>
     <?php endforeach; ?>
